@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* docx-preview layout overrides to look exact and polished like actual pages */
+.docx-wrapper {
+  background-color: transparent !important; /* Let parent scroll container handle surrounding bg */
+  padding: 2.5rem 1rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 2.5rem !important;
+}
+
+.docx-wrapper > section.docx {
+  background-color: white !important;
+  color: #111827 !important; /* Deep charcoal for high contrast exact look */
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  border-radius: 6px !important;
+  margin-bottom: 0 !important; /* gaps handles spacing */
+  box-sizing: border-box !important;
+  position: relative !important;
+  overflow: visible !important; /* allow elements in margins to be visible */
+}
+
+/* Ensure images within the docx preview are rendered beautifully and high resolution */
+.docx-wrapper img {
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+/* Clean tables and forms */
+.docx-wrapper table {
+  border-collapse: collapse !important;
+  width: 100% !important;
+  margin: 1.5rem 0 !important;
+}
+
+.docx-wrapper td, .docx-wrapper th {
+  border: 1px solid #e5e7eb !important;
+  padding: 0.6rem !important;
+}
+
+/* Page headers & footers styling adjustments to align correctly inside margins */
+.docx-wrapper header {
+  color: #4b5563 !important;
+  font-size: 0.825rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.docx-wrapper footer {
+  color: #4b5563 !important;
+  font-size: 0.825rem !important;
+  margin-top: 1.5rem !important;
+}
+
+/* Ensure SVG elements used for letterheads, logos, backgrounds, and watermarks render beautifully */
+.docx-wrapper svg {
+  overflow: visible !important;
+}
+
+.docx-wrapper svg image {
+  object-fit: contain !important;
+}
+
+/* Theme overrides for the surrounding area of the pages - keeping sheets crisp white */
+.dark .docx-wrapper > section.docx {
+  background-color: #ffffff !important; /* Real printed pages are white even in dark mode */
+  color: #111827 !important;
+  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.4), 0 10px 15px -5px rgba(0, 0, 0, 0.4) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
